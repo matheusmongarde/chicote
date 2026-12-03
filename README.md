@@ -33,6 +33,7 @@ cd ~/chicote
 npm install
 npm run instalar      # baixa o Chromium que mede as páginas e liga a skill no Claude Code
 npm run teste         # opcional: confere que tudo mede certo
+node scripts/teste-argumentos.mjs  # opcional: confere que flag inválida falha com erro claro
 ```
 
 O `npm run instalar` cria o atalho `~/.claude/skills/chicote` apontando para a pasta. Em outros agentes, aponte para o `SKILL.md`.
