@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { APARELHOS, PERFIS } from "./perfis.mjs";
+import { textoMd } from "./md.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, arr) => (a.startsWith("--") ? [...acc, [a.slice(2), arr[i + 1]?.startsWith("--") || arr[i + 1] === undefined ? "1" : arr[i + 1]]] : acc), []),
@@ -116,7 +117,7 @@ Gerado por \`scripts/medidas.mjs\`. Use os tokens de \`tokens.css\`; número for
 | medida | ${medida}ch | conforto de leitura entre 45 e 75 caracteres |
 ${titulo ? `
 ## Frase do hero
-"${titulo}": ${L} caracteres, ${palavras} palavras${palavras > 12 ? " (**acima de 12 palavras: encurte**)" : ""}.
+"${textoMd(titulo)}": ${L} caracteres, ${palavras} palavras${palavras > 12 ? " (**acima de 12 palavras: encurte**)" : ""}.
 
 | Onde | Cálculo | Tamanho |
 |---|---|---|
