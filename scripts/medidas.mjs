@@ -27,7 +27,21 @@ if (!P || !A) {
   console.error(`perfil desconhecido: --publico ${publico} --aparelho ${aparelho}`);
   process.exit(1);
 }
-const base = Number(args.base ?? P.corpo);
+// --base vira a escala inteira: valor vazio, não numérico ou zero gera NaNpx/0px silencioso
+const numero = (nome, padrao) => {
+  const i = process.argv.indexOf(`--${nome}`);
+  if (i < 0) return padrao;
+  const bruto = process.argv[i + 1];
+  const vazio = bruto === undefined || bruto.startsWith("--");
+  const n = Number(bruto);
+  if (vazio || !Number.isFinite(n) || n <= 0) {
+    console.error(`--${nome} inválido: ${vazio ? "(sem valor)" : `"${bruto}"`}. Use um número maior que zero (ex.: --${nome} 16).`);
+    process.exit(1);
+  }
+  return n;
+};
+
+const base = numero("base", P.corpo);
 const razao = Number(args.razao ?? P.razao);
 const r = (n) => Math.round(n);
 

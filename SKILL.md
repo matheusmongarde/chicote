@@ -128,7 +128,7 @@ Na stack pedida. Se nada foi pedido: HTML + CSS + o mínimo de JS, que funciona 
 node scripts/chicotada.mjs <url ou arquivo.html> --publico <o mesmo do passo 4> --saida chicote/chicotada
 ```
 
-O script abre a página num Chromium de verdade em três aparelhos (360×640 com CPU 4× mais lenta e rede 4G ruim, 390×844 e 1440×900), mede os 16 portões (70 pontos: CTA, contraste, toque, fonte, desempenho, SEO, texto e os de gosto: **atmosfera, visual, profundidade e eixo**) e salva prints da primeira dobra e da página inteira. Use `--tipo sistema` para telas de sistema. Depois:
+O script abre a página num Chromium de verdade em três aparelhos (360×640 com CPU 4× mais lenta e rede 4G ruim, 390×844 e 1440×900), mede os 17 portões (70 pontos: CTA, contraste, toque, fonte, desempenho, SEO, texto e os de gosto: **atmosfera, visual, profundidade e eixo**) e salva prints da primeira dobra e da página inteira. Use `--tipo sistema` para telas de sistema. Depois:
 
 1. **Olhe os prints** (`chicote/chicotada/*.png`). Compare com a ficha, o roteiro e a composição.
 2. Preencha a rubrica de 30 pontos (`referencias/10-pontuacao.md`) em `chicote/chicotada/rubrica.json`. **Cada ponto precisa de evidência**: o texto, o seletor ou o print que prova. Sem evidência, zero.

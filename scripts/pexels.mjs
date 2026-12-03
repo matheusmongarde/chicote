@@ -18,11 +18,14 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
 const opt = (k, d) => {
   const i = argv.indexOf("--" + k);
-  return i < 0 ? d : argv[i + 1];
+  if (i < 0) return d;
+  const v = argv[i + 1];
+  // sem valor = próxima coisa é outra flag (ou o fim): não engole a flag seguinte
+  return v === undefined || v.startsWith("--") ? d : v;
 };
 const busca = opt("busca");
 const idsArg = opt("ids");
-const quantos = Math.min(30, Number(opt("quantos", 6)));
+const quantosBruto = opt("quantos", "6");
 const orientacao = opt("orientacao", "landscape"); // landscape | portrait | square
 const larguras = (opt("larguras", "800,1600")).split(",").map(Number);
 const saida = path.resolve(opt("saida", "public/img"));
@@ -31,6 +34,13 @@ if (!busca && !idsArg) {
   console.log('uso: node scripts/pexels.mjs --busca "termos em inglês" [--quantos 6] [--orientacao landscape|portrait|square] [--larguras 800,1600] [--saida public/img]\n     node scripts/pexels.mjs --ids 6372911,8532753');
   process.exit(1);
 }
+
+const quantosPedido = Number(quantosBruto);
+if (!Number.isInteger(quantosPedido) || quantosPedido < 1) {
+  console.error(`--quantos inválido: "${quantosBruto}". Use um inteiro positivo (ex.: --quantos 6).`);
+  process.exit(1);
+}
+const quantos = Math.min(30, quantosPedido);
 
 async function viaApi() {
   const u = new URL("https://api.pexels.com/v1/search");
