@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL, fileURLToPath } from "node:url";
+import { textoMd } from "./md.mjs";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -80,6 +81,9 @@ if (idsArg) fotos = idsArg.split(",").map((id) => ({ id: id.trim(), alt: "" }));
 else if (process.env.PEXELS_API_KEY) fotos = await viaApi().catch(() => viaNavegador());
 else fotos = await viaNavegador();
 
+// id vindo de --ids ou da página entra em URL e em link Markdown: só dígitos.
+fotos = fotos.filter((f) => /^\d+$/.test(String(f.id)));
+
 if (!fotos.length) {
   console.error("Nada encontrado. Busque em inglês e com coisas concretas: objeto + luz + ângulo (\"barber chair warm light close up\").");
   process.exit(1);
@@ -100,12 +104,12 @@ for (const [i, f] of fotos.entries()) {
     feitos.push(arq);
   }
   if (!feitos.length) continue;
-  const autor = f.autor ? `de [${f.autor}](${f.perfil}) ` : "";
-  creditos.push(`- \`${feitos.join("`, `")}\` · foto ${autor}no [Pexels](https://www.pexels.com/photo/${f.id}/) · alt sugerido: "${f.alt}"`);
-  console.log(`baixada ${nome} (${feitos.length} larguras) · ${f.alt.slice(0, 60)}`);
+  const autor = f.autor ? `de [${textoMd(f.autor)}](${f.perfil}) ` : "";
+  creditos.push(`- \`${feitos.join("`, `")}\` · foto ${autor}no [Pexels](https://www.pexels.com/photo/${f.id}/) · alt sugerido: "${textoMd(f.alt)}"`);
+  console.log(`baixada ${nome} (${feitos.length} larguras) · ${textoMd(f.alt).slice(0, 60)}`);
 }
 const credArq = path.join(saida, "CREDITOS.md");
 const antes = fs.existsSync(credArq) ? fs.readFileSync(credArq, "utf8") : "# Créditos das imagens\n\nNo rodapé do site: \"Imagens ilustrativas: Pexels\".\n";
-fs.writeFileSync(credArq, `${antes}\n## "${busca ?? idsArg}"\n${creditos.join("\n")}\n`);
+fs.writeFileSync(credArq, `${antes}\n## "${textoMd(busca ?? idsArg)}"\n${creditos.join("\n")}\n`);
 console.log(`\n${creditos.length} fotos em ${saida}, larguras ${larguras.join(" e ")} para o srcset. Créditos em CREDITOS.md.`);
 console.log('Use: <img src="X-800.jpg" srcset="X-800.jpg 800w, X-1600.jpg 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="..." width="..." height="..." loading="lazy">');
